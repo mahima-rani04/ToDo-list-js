@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f5f7;
+            color: #222;
+
+            display: flex;
+            justify-content: center;
+
+            padding: 50px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* Header */
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #777;
+        }
+
+        /* Add Task */
+
+        .add-task {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+            display: flex;
+            gap: 10px;
+        }
+
+        #taskInput {
+            flex: 1;
+
+            padding: 13px;
+
+            border: 1px solid #ddd;
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+        #taskInput:focus {
+            border-color: #333;
+        }
+
+        #addBtn {
+            padding: 0 20px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: #222;
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        #addBtn:hover {
+            opacity: 0.85;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: flex;
+
+            gap: 12px;
+
+            margin: 20px 0;
+        }
+
+        .stat {
+            flex: 1;
+
+            background: white;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat span {
+            display: block;
+
+            color: #777;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+        .stat strong {
+            font-size: 24px;
+        }
+
+        /* Filters */
+
+        .filters {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin: 25px 0 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+
+            gap: 6px;
+        }
+
+        .filter-btn,
+        #clearCompletedBtn {
+            padding: 8px 12px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            background: white;
+
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #222;
+            color: white;
+
+            border-color: #222;
+        }
+
+        #clearCompletedBtn {
+            color: #d33;
+        }
+
+        /* Task List */
+
+        .task-container {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .task-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+        .task-header h2 {
+            font-size: 20px;
+        }
+
+        #taskSummary {
+            color: #777;
+
+            font-size: 13px;
+        }
+
+        #todoList {
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        /* Empty State */
+
+        #emptyMessage {
+            text-align: center;
+
+            padding: 40px 10px;
+
+            color: #888;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 30px 15px;
+            }
+
+            .add-task {
+                flex-direction: column;
+            }
+
+            #addBtn {
+                padding: 12px;
+            }
+
+            .stats {
+                gap: 7px;
+            }
+
+            .stat {
+                padding: 14px 8px;
+            }
+
+            .filters {
+                flex-direction: column;
+
+                align-items: stretch;
+
+                gap: 10px;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <h1>TaskFlow</h1>
+
+            <p>
+                Organize your tasks. Get things done.
+            </p>
+
+        </header>
+
+
+        <!-- Add Task -->
+
+        <section class="add-task">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="What needs to be done?"
+                autocomplete="off"
+            >
+
+            <button id="addBtn">
+                Add Task
+            </button>
+
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="stat">
+
+                <span>Total</span>
+
+                <strong id="totalCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span>Active</span>
+
+                <strong id="activeCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span>Completed</span>
+
+                <strong id="completedCount">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Filters -->
+
+        <section class="filters">
+
+            <button id="clearCompletedBtn">
+                Clear Completed
+            </button>
+
+        </section>
+
+
+        <!-- Task List -->
+
+        <section class="task-container">
+
+            <div class="task-header">
+
+                <h2>
+                    My Tasks
+                </h2>
+
+            </div>
+
+
+            <ul id="todoList"></ul>
+
+
+            <div id="emptyMessage">
+
+                <p>
+                    No tasks yet.
+                </p>
+
+                <small>
+                    Add your first task above.
+                </small>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html> 
